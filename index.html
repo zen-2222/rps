@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+ let humanscore=0,computerscore=0,roundsplayed=0,humanchoice,computerchoice
+
+        function playgame(){
+            if(confirm("play a game?") || roundsplayed == 5) { playround()} else{ alert( "rounds played: "+ roundsplayed +"\n your score:" + humanscore +"\ncomputer score: "+ computerscore) 
+            return; }
+        }
+        function playround(){
+            checkhumanchoice()
+            makecompchoice()
+            compare()
+        }
+        function checkhumanchoice(){
+            humanchoice= prompt("Your choice?").toLowerCase()
+
+
+            
+        }
+        function makecompchoice(){
+            computerchoice= Math.random() % 3
+            switch (computerchoice){
+                case 0: computerchoice="Rock"
+                case 1:computerchoice="Paper"
+                case 2:computerchoice="Scissors"
+            }
+            
+        }
+        function compare(){
+            switch (humanchoice){
+                case 'rock':{
+                    if(computerchoice =='Rock'){ alert("Same pick!") 
+                    roundsplayed++
+                    humanscore++
+                    computerscore++
+                    playgame()} 
+                    else if (computerchoice =='Paper'){alert('Computer chose paper!')
+                        roundsplayed++
+                        computerscore++
+                        playgame()
+                     }
+                     else {alert('computer chose Scissors!')
+                        roundsplayed++
+                        humanscore++
+                        playgame()
+                     }
+
+                }
+                case 'paper':{
+                    if(computerchoice =='Paper'){ alert("Same pick!") 
+                    roundsplayed++
+                    humanscore++
+                    computerscore++
+                    playgame()} 
+                    else if (computerchoice =='Scissors'){alert('Computer chose Scissors!')
+                        roundsplayed++
+                        computerscore++
+                        playgame()
+                     }
+                     else {alert('computer chose Rock!')
+                        roundsplayed++
+                        humanscore++
+                        playgame()
+                     }
+
+                }
+                case 'scissors':{
+                    if(computerchoice =='Scissors'){ alert("Same pick!") 
+                    roundsplayed++
+                    humanscore++
+                    computerscore++
+                    playgame()} 
+                    else if (computerchoice =='Rock'){alert('Computer chose Rock!')
+                        roundsplayed++
+                        computerscore++
+                        playgame()
+                     }
+                     else {alert('computer chose Paper!')
+                        roundsplayed++
+                        humanscore++
+                        playgame()
+                     }
+
+                }
+                default:{
+                    alert('unidentifed choice!')
+                    playgame()
+
+
+                }
+            }
+
+
+
+
+
+        }
+playgame()
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
