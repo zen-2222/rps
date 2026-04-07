@@ -29,99 +29,118 @@
  const scissors=document.querySelector("#scissors")
 const cont=document.querySelector(".cont")
 
-        function playgame(){
-            if(confirm("play a game?") || roundsplayed == 5) playround()
-             else{ score.textContent = "rounds played: "+ roundsplayed +"\n your score:" + humanscore +"\ncomputer score: "+ computerscore 
-             return; }
-        }
-        function playround(){
-            checkhumanchoice()
-            makecompchoice()
-            compare()
-        }
-        function checkhumanchoice(){    
-            cont.addEventListener("click",(e)=>{
+        
+         cont.addEventListener("click",(e)=>{
                 if(e.target.tagName == 'BUTTON'){
-                humanchoice=e.target.innerText.toLowerCase()}
-
+                    if(roundsplayed >= 5){ score.textContent = "rounds played: "+ roundsplayed +"\n your score:" + humanscore +"\ncomputer score: "+ computerscore
+                        return
+                    }
+                    humanchoice=e.target.innerText.toLowerCase()
+                    makecompchoice()}
+                    
 
 
 
             })
 
-            
-        }
+
+
         function makecompchoice(){
-            computerchoice= Math.random() % 3
+            computerchoice= getRandomInt(0,2)
             switch (computerchoice){
-                case 0: computerchoice="Rock"
-                case 1:computerchoice="Paper"
-                case 2:computerchoice="Scissors"
+                case 0:{ computerchoice="Rock"
+                    break;
+                }
+                case 1:{computerchoice="Paper"
+                    break;
+                }
+                case 2:{computerchoice="Scissors"
+                    break;
+                }
             }
+                      compare()
             
         }
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
         function compare(){
             switch (humanchoice){
                 case 'rock':{
-                    if(computerchoice =='Rock'){ alert("Same pick!") 
+                    if(computerchoice == ('Rock')){ score.textContent = ("Same pick!") 
                     roundsplayed++
-                    humanscore++
-                    computerscore++
-                    playgame()} 
-                    else if (computerchoice =='Paper'){alert('Computer chose paper!')
+
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+
+                    break;
+                    } 
+                    else if (computerchoice == ('Paper')){score.textContent = ('Computer chose paper!')
                         roundsplayed++
                         computerscore++
-                        playgame()
+                        
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                        break;
                      }
-                     else {alert('computer chose Scissors!')
+                     else {score.textContent = ('computer chose Scissors!')
+                     
                         roundsplayed++
                         humanscore++
-                        playgame()
+                        
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                        break;
                      }
 
                 }
                 case 'paper':{
-                    if(computerchoice =='Paper'){ alert("Same pick!") 
+                    if(computerchoice == ('Paper')){ score.textContent = ("Same pick!") 
                     roundsplayed++
-                    humanscore++
-                    computerscore++
-                    playgame()} 
-                    else if (computerchoice =='Scissors'){alert('Computer chose Scissors!')
+
+                    
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                    break;
+                    } 
+                    else if (computerchoice == ('Scissors')){score.textContent = ('Computer chose Scissors!')
                         roundsplayed++
                         computerscore++
-                        playgame()
+                        
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                        break;
                      }
-                     else {alert('computer chose Rock!')
+                     else {score.textContent = ('computer chose Rock!')
                         roundsplayed++
                         humanscore++
-                        playgame()
+                        
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                        break;
                      }
 
                 }
                 case 'scissors':{
-                    if(computerchoice =='Scissors'){ alert("Same pick!") 
+                    if(computerchoice == ('Scissors')){ score.textContent = ("Same pick!") 
                     roundsplayed++
-                    humanscore++
-                    computerscore++
-                    playgame()} 
-                    else if (computerchoice =='Rock'){alert('Computer chose Rock!')
+
+                    
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                    break;
+                    } 
+                    else if (computerchoice == ('Rock')){score.textContent = ('Computer chose Rock!')
                         roundsplayed++
                         computerscore++
-                        playgame()
+                        
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                        break;
                      }
-                     else {alert('computer chose Paper!')
+                     else {score.textContent = ('computer chose Paper!')
                         roundsplayed++
                         humanscore++
-                        playgame()
+                        
+                    console.log(computerchoice + "    " + humanchoice + "   \n" + computerscore + "   "+ humanscore)
+                        break;
                      }
 
                 }
-                default:{
-                    alert('unidentifed choice!')
-                    playgame()
 
-
-                }
             }
 
 
@@ -129,7 +148,6 @@ const cont=document.querySelector(".cont")
 
 
         }
-playgame()
 
 
     </script>
