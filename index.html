@@ -7,31 +7,47 @@
     
 </head>
 <body>
-    
+    <div class="cont">
+        <div class="score"></div>
+        <button id="rock">
+        Rock
+        </button>
+        <button id="paper">
+        Paper
+        </button>
+        <button id="scissors">
+        Scissors
+        </button>  
 
-
-
-
-
-
-
-
-
+    </div>
     <script>
  let humanscore=0,computerscore=0,roundsplayed=0,humanchoice,computerchoice
 
+ const score=document.querySelector(".score")
+ const rock=document.querySelector("#rock")
+ const paper=document.querySelector("#paper")
+ const scissors=document.querySelector("#scissors")
+const cont=document.querySelector(".cont")
+
         function playgame(){
-            if(confirm("play a game?") || roundsplayed == 5) { playround()} else{ alert( "rounds played: "+ roundsplayed +"\n your score:" + humanscore +"\ncomputer score: "+ computerscore) 
-            return; }
+            if(confirm("play a game?") || roundsplayed == 5) playround()
+             else{ score.textContent = "rounds played: "+ roundsplayed +"\n your score:" + humanscore +"\ncomputer score: "+ computerscore 
+             return; }
         }
         function playround(){
             checkhumanchoice()
             makecompchoice()
             compare()
         }
-        function checkhumanchoice(){
-            humanchoice= prompt("Your choice?").toLowerCase()
+        function checkhumanchoice(){    
+            cont.addEventListener("click",(e)=>{
+                if(e.target.tagName == 'BUTTON'){
+                humanchoice=e.target.innerText.toLowerCase()}
 
+
+
+
+            })
 
             
         }
